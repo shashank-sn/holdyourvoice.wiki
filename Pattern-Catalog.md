@@ -23,7 +23,7 @@ The catalog intentionally exceeds the CLI ruleset. It is broader because editori
 | Layer | Purpose | Scope |
 | --- | --- | --- |
 | Catalog | Review, training, diagnosis, and shared vocabulary | 220 documented patterns, including exceptions and escalation guidance |
-| AI Editor rules | Local deterministic findings and scores | Only the patterns visible through `npx holdyourvoice patterns` |
+| AI Editor rules | Local deterministic findings and scores | Only the patterns visible through `node dist/cli.js patterns` after a local build |
 
 This boundary is non-negotiable. Do not say the tool detects all 220 patterns unless the executable rules and tests actually do.
 

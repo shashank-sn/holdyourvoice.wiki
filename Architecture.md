@@ -40,6 +40,8 @@ flowchart TD
 
 There is no network client in this path. The CLI reads paths supplied by the user, runs local functions, and prints results. A generative model belongs outside the package: the user may take a generated brief to any editor, then bring the candidate back for verification.
 
+The package is currently private on npm. Build a repository checkout with `npm run build`, then invoke `node dist/cli.js`; this is the supported path until a published package is deliberately released.
+
 ## Scoring and pass composition
 
 Each engine owns its scoring formula and threshold. `pipeline.analyze` calls both and calculates `passed` with logical AND. It never turns scores into one weighted average.

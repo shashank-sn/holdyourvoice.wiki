@@ -2,6 +2,8 @@
 
 - [Home](Home)
 - [Getting Started](Getting-Started)
+- [CLI Reference](CLI-Reference)
+- [FAQ and Troubleshooting](FAQ-and-Troubleshooting)
 - [Core Concepts](Core-Concepts)
 
 ### How it works

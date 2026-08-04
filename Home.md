@@ -14,11 +14,14 @@ The programs keep their own findings, score, and pass state. A rewrite is only a
 ```bash
 npm install
 npm test
-npx holdyourvoice profile profile.json samples/one.md samples/two.md
-npx holdyourvoice analyze draft.md profile.json
-npx holdyourvoice rewrite-prompt draft.md profile.json > rewrite-brief.md
-npx holdyourvoice verify draft.md candidate.md profile.json
+npm run build
+node dist/cli.js profile profile.json samples/one.md samples/two.md
+node dist/cli.js analyze draft.md profile.json
+node dist/cli.js rewrite-prompt draft.md profile.json > rewrite-brief.md
+node dist/cli.js verify draft.md candidate.md profile.json
 ```
+
+The repository is currently a private npm package. These local commands are the supported path; `npx holdyourvoice` is not a public install path yet.
 
 Use at least two samples written by the same person, for a similar audience and format where possible. Keep those samples private unless you have clear rights to publish them.
 
@@ -53,6 +56,8 @@ flowchart LR
 ## Documentation map
 
 - [Getting Started](Getting-Started) — installation, commands, and a first run.
+- [CLI Reference](CLI-Reference) — argument shapes, standard input, output, and exit codes.
+- [FAQ and Troubleshooting](FAQ-and-Troubleshooting) — common questions and failure states.
 - [Core Concepts](Core-Concepts) — why the scores remain separate and how a pass works.
 - [VoiceDNA](VoiceDNA) — all 13 profile elements, what is measured, and what is enforced today.
 - [AI Editor](AI-Editor) — deterministic rules, severity, and the boundary with the 220-pattern catalog.

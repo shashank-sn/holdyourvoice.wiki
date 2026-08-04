@@ -39,7 +39,7 @@ It does not claim to be a full model prompt for every use case. It is a discipli
 Paste the tiered brief into the model you choose. Ask it to obey the output contract exactly. Then keep the original draft and candidate as separate files:
 
 ```bash
-npx holdyourvoice verify draft.md candidate.md profile.json
+node dist/cli.js verify draft.md candidate.md profile.json
 ```
 
 If verification fails, do not ask for a wholesale rewrite. Repair the reported sentences, retain clean ones, and verify again.

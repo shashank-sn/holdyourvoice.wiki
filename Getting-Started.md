@@ -2,16 +2,17 @@
 
 ## Prerequisites
 
-Use a current Node.js LTS release and npm. The project is TypeScript, but ordinary CLI use happens through the published package or `npx`; you do not need a separate global installation.
+Use Node.js 20 or newer and npm. The project is TypeScript. It is currently a private npm package, so ordinary use from source happens through the locally built CLI.
 
 ```bash
 git clone https://github.com/shashank-sn/holdyourvoice.git
 cd holdyourvoice
 npm install
 npm test
+npm run build
 ```
 
-`npm test` compiles the TypeScript and runs the regression suite. Run it before relying on a changed checkout.
+`npm test` compiles the TypeScript and runs the regression suite. `npm run build` creates `dist/cli.js`, the local CLI used below. Do not rely on `npx holdyourvoice` from a fresh machine until a public npm release exists.
 
 ## Prepare your local files
 
@@ -29,7 +30,7 @@ The profile is only as useful as its samples. Prefer complete pieces from one wr
 ## 1. Build a profile
 
 ```bash
-npx holdyourvoice profile profile.json samples/one.md samples/two.md
+node dist/cli.js profile profile.json samples/one.md samples/two.md
 ```
 
 This calculates a portable JSON profile. It records the number of samples, a schema version, 13 aggregate VoiceDNA measurements, and an optional avoid list. `profile` requires at least two sample paths; it fails clearly with fewer.
@@ -39,7 +40,7 @@ Keep `profile.json` local when it derives from private writing. A profile contai
 ## 2. Inspect a draft
 
 ```bash
-npx holdyourvoice analyze draft.md profile.json
+node dist/cli.js analyze draft.md profile.json
 ```
 
 The JSON result has two independent reports:
@@ -57,7 +58,7 @@ Read each report before looking at the aggregate `passed` field. A good AI Edito
 ## 3. Produce an editing brief
 
 ```bash
-npx holdyourvoice rewrite-prompt draft.md profile.json > rewrite-brief.md
+node dist/cli.js rewrite-prompt draft.md profile.json > rewrite-brief.md
 ```
 
 Give the resulting brief and draft to a human editor or the model you choose. The tool does not call that model. The brief says which sentences were flagged, why, and which constraints outrank others.
@@ -67,7 +68,7 @@ Do not request a “better version of everything.” Ask for only the replacemen
 ## 4. Verify a candidate
 
 ```bash
-npx holdyourvoice verify draft.md candidate.md profile.json
+node dist/cli.js verify draft.md candidate.md profile.json
 ```
 
 `verify` reruns VoiceDNA and AI Editor on the candidate, compares it to the baseline draft, and calculates a coarse preservation score. It exits non-zero if either engine fails, a new red finding appears, or preservation drops below 70. Treat that exit code as a release gate in scripts and CI.

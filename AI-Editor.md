@@ -22,7 +22,7 @@ The shipped rules target patterns such as:
 | Hedging and templates | `ai.hedging`, `ai.not-just` | Make the claim plainly or remove it. |
 | Surface patterns | `ai.em-dash`, `ai.question-hook`, `ai.abstract-cluster` | Review context before changing. |
 
-Run `npx holdyourvoice patterns` for the exact executable list in your installed version. That command, not this page, is the operational source of truth.
+Run `node dist/cli.js patterns` after `npm run build` for the exact executable list in your checkout. That command, not this page, is the operational source of truth.
 
 ## Severity policy
 
