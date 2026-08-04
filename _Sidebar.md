@@ -1,30 +1,29 @@
-### Hold Your Voice
+[home](Home)
 
-- [Home](Home)
-- [Getting Started](Getting-Started)
-- [CLI Reference](CLI-Reference)
-- [FAQ and Troubleshooting](FAQ-and-Troubleshooting)
-- [Core Concepts](Core-Concepts)
+[getting started](Getting-Started)
 
-### How it works
+[cli reference](CLI-Reference)
 
-- [VoiceDNA](VoiceDNA)
-- [AI Editor](AI-Editor)
-- [Tiered Rewrite Workflow](Tiered-Rewrite-Workflow)
-- [Verification and Quality Gates](Verification-and-Quality-Gates)
-- [Pattern Catalog](Pattern-Catalog)
+[faq and troubleshooting](FAQ-and-Troubleshooting)
 
-### Maintainers
+[core concepts](Core-Concepts)
 
-- [Architecture](Architecture)
-- [Privacy and Data Rights](Privacy-and-Data-Rights)
-- [Benchmarks and Research](Benchmarks-and-Research)
-- [Contributing](Contributing)
-- [Support](Support)
+[VoiceDNA](VoiceDNA)
 
-### Repository
+[AI Editor](AI-Editor)
 
-- [README](https://github.com/shashank-sn/holdyourvoice#readme)
-- [Source code](https://github.com/shashank-sn/holdyourvoice)
-- [MIT License](https://github.com/shashank-sn/holdyourvoice/blob/main/LICENSE)
-- [Sponsor](https://github.com/sponsors/shashank-sn)
+[tiered rewrite workflow](Tiered-Rewrite-Workflow)
+
+[verification and quality gates](Verification-and-Quality-Gates)
+
+[pattern catalog](Pattern-Catalog)
+
+[architecture](Architecture)
+
+[privacy and data rights](Privacy-and-Data-Rights)
+
+[benchmarks and research](Benchmarks-and-Research)
+
+[contributing](Contributing)
+
+[support](Support)
