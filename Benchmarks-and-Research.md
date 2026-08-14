@@ -1,22 +1,22 @@
 # benchmarks and research
 
-the project may link to the public Voice Memory Composer and Hold Your Voice versus GPT-5.6 articles. treat them as dated historical reference material rather than a live leaderboard or universal performance claim.
+historical articles sit beside a frozen Hyv 3.2.0 baseline at `4e6269121d551c008a34db73077e1e4fea41b3f9`. they are dated product writing. a reproducible comparison still needs a rights-cleared corpus, frozen tasks, exact model and editor settings, a published rubric, separate evaluation dimensions, failure cases, and limitations.
 
-a reproducible benchmark needs a rights-cleared corpus, frozen tasks, exact model and editor settings, a published rubric, separate VoiceDNA-fit, AI-pattern-residue, factual-preservation, and human-preference dimensions, plus failure cases and limitations.
+keep four reports distinct: unchanged 3.2.0, Stage 1, advanced edit, and rebuild. do not fold edit and rebuild into one preservation number.
 
-## constrained rewrite harness
+| arm | identity | what it is |
+|---|---|---|
+| unchanged Hyv 3.2.0 | `4e6269121d551c008a34db73077e1e4fea41b3f9` | frozen comparison baseline |
+| Stage 1 | `32d35eb35246696f0a56e7732d714ca6c22060f7` | founder-aware Stage 1 on main |
+| advanced edit | `1ffaabe2586adf11a2ed6db4dba8d1d88095f507` | judgments and range edits |
+| rebuild | `387de69eae9ec176f32bfb0f3a7b769a4e0b6686` | authorized rebuild |
 
-the rewrite harness tests a narrower question than a model leaderboard: can a captured lower-tier response revise only the flagged sentences in a frozen task, preserve the factual plane, and reach the same editorial decision under a declared routing policy?
+maintainer packets emit outside the repository:
 
-the task packet records the source draft, eligible sentence numbers, VoiceDNA brief, and optional CopySpec. the package never calls a provider. a caller chooses whether to forward the packet, then submits the captured response for local validation.
+```bash
+npm run stage1:dry-run -- --out /absolute/path/outside-the-repository/stage1-dry-run
+npm run stage1:human-packet -- --out /absolute/path/outside-the-repository/stage1-human-packet
+npm run stage2:human-packet -- --out /absolute/path/outside-the-repository/stage2-human-packet
+```
 
-the path has hard stops:
-
-- unknown, duplicate, or clean-sentence replacements fail before a candidate exists;
-- only two transparent response repairs exist: a stringified replacement list and an exact outer JSON code fence;
-- VoiceDNA, AI Editor, regression, lexical-preservation, and CopySpec checks run before semantic review;
-- three independent semantic evaluators must unanimously return a clean, schema-valid verdict. disagreement, action drift, dropped objects, weakened constraints, unsupported claims, and clarity regressions all escalate to an editor.
-
-a deterministic pass records that a candidate survived the local contract. the evaluator rule decides whether it can move beyond semantic review.
-
-the included synthetic case and live model trials document the implementation. a lower-tier route is eligible for promotion only after a pre-registered, rights-cleared locked benchmark records its model settings, evaluator verdicts, escalation rate, factual failures, and all-in cost.
+see `benchmarks/README.md` for the locked-run commands.

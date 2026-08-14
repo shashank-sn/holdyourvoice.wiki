@@ -28,3 +28,5 @@ Structural measurements accept Unicode writing. The current point-of-view and tr
 - The remaining elements stay visible in the JSON profile and rewrite brief as evidence for an editor.
 
 Yellow findings ask for editorial judgment. They do not prove a line is wrong. Any new automatic rule needs a written policy, positive tests, and counterexamples.
+
+Profile v3 adds a stable local identity and per-rule policy. Catalog matches can block, advise, require judgment, or stay disabled without changing rule IDs. Revision compatibility decides which local learning events stay active.
